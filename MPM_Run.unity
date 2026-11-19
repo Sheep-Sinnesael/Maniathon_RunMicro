@@ -324,6 +324,7 @@ MonoBehaviour:
   groundHeight: 0
   groundRight: 0
   screenRight: 0
+  camera: {fileID: 1954527830}
   boxTemplate: {fileID: 8674428345483139225, guid: 6aff799626633654baa7ee31342817e0, type: 3}
 --- !u!4 &522601117
 Transform:

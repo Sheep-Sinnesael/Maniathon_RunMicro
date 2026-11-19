@@ -8,12 +8,12 @@ namespace Microgames.MPM_Danse
     {
         public override string GetInstruction()
         {
-            return "Run !";
+            return "Run!";
         }
 
         public override float GetDuration()
         {
-            return 5f;
+            return 6f;
         }
 
         public override bool IsFinished()

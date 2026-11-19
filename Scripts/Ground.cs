@@ -11,6 +11,7 @@ public class Ground : MonoBehaviour
     public float groundRight;
     public float screenRight;
     BoxCollider2D collider;
+    public Transform camera;
 
     bool didGenerateGround = false;
 
@@ -19,9 +20,8 @@ public class Ground : MonoBehaviour
     private void Awake()
     {
         player = GameObject.Find("Player").GetComponent<Player>();
-
         collider = GetComponent<BoxCollider2D>();
-        screenRight = Camera.main.transform.position.x * 2;
+        screenRight = camera.position.x * 2;
     }
 
     void Update()

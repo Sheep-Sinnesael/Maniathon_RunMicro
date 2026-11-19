@@ -68,8 +68,6 @@ public class Player : MonoBehaviour
             isHoldingJump = false;
         }
 
-
-
     }
 
     private void FixedUpdate()
@@ -203,16 +201,12 @@ public class Player : MonoBehaviour
                 hitObstacle(obstacle);
             }
         }
-
-
         transform.position = pos;
     }
-
-
+    
     void hitObstacle(Obstacle obstacle)
     {
         Destroy(obstacle.gameObject);
         velocity.x *= 0.7f;
     }
-
 }
