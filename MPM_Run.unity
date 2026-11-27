@@ -228,8 +228,8 @@ MonoBehaviour:
   velocity: {x: 0, y: 0}
   maxXVelocity: 100
   maxAcceleration: 20
-  acceleration: 20
-  distance: 0
+  acceleration: 10
+  distance: 1
   jumpVelocity: 50
   groundHeight: 10
   isGrounded: 0
@@ -354,7 +354,6 @@ GameObject:
   - component: {fileID: 1954527828}
   - component: {fileID: 1954527829}
   - component: {fileID: 1954527827}
-  - component: {fileID: 1954527831}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -480,20 +479,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1954527831
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1954527826}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d7fa097e86d7a94da0e7c59eb2a9026, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: MPM_Run::CameraController
-  shakeDistance: 0.25
-  shakeSpeed: 8
 --- !u!1 &1984976347
 GameObject:
   m_ObjectHideFlags: 0
