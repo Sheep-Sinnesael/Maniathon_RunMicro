@@ -22,6 +22,14 @@ public class Ground : MonoBehaviour
 
         collider = GetComponent<BoxCollider2D>();
         screenRight = Camera.main.transform.position.x * 2;
+        groundHeight = ComputeGroundHeight();
+    }
+
+    /// <summary>Hauteur réelle du dessus du sol, en tenant compte de l'offset et de l'échelle du collider.</summary>
+    float ComputeGroundHeight()
+    {
+        float top = collider.offset.y + collider.size.y / 2;
+        return transform.position.y + top * transform.lossyScale.y;
     }
 
     void Update()
@@ -29,7 +37,7 @@ public class Ground : MonoBehaviour
         if (!Game.IsInMicrogame())
             return;
         
-        groundHeight = transform.position.y + (collider.size.y / 2);
+        groundHeight = ComputeGroundHeight();
     }
 
     private void FixedUpdate()
@@ -67,22 +75,20 @@ public class Ground : MonoBehaviour
         BoxCollider2D goCollider = go.GetComponent<BoxCollider2D>();
         Vector2 pos;
 
-        float h1 = player.jumpVelocity * player.maxHoldJumpTime;
-        float t = player.jumpVelocity / -player.gravity;
-        float h2 = player.jumpVelocity * t + (0.5f * (player.gravity * (t * t)));
-        float maxJumpHeight = h1 + h2;
-        float maxY = maxJumpHeight * 0.7f;
-        maxY += groundHeight;
+        // --- Hauteur de la prochaine plateforme ---
+        // Au maximum 70 % de la hauteur d'un saut complet (marge de sécurité).
         float minY = 1;
+        float maxY = groundHeight + player.MaxJumpHeight * 0.7f;
+        maxY = Mathf.Max(maxY, minY);
         float actualY = Random.Range(minY, maxY);
 
         pos.y = actualY - goCollider.size.y / 2;
         if (pos.y > 2.7f)
             pos.y = 2.7f;
 
-        float t1 = t + player.maxHoldJumpTime;
-        float t2 = Mathf.Sqrt((2.0f * (maxY - actualY)) / -player.gravity);
-        float totalTime = t1 + t2;
+        // --- Distance horizontale maximale franchissable ---
+        // Temps de montée + temps de chute, multiplié par la vitesse, avec 30 % de marge.
+        float totalTime = player.TimeToApex + player.FallTime(maxY - actualY);
         float maxX = totalTime * player.velocity.x;
         maxX *= 0.7f;
         maxX += groundRight;
@@ -93,7 +99,7 @@ public class Ground : MonoBehaviour
         go.transform.position = pos;
 
         Ground goGround = go.GetComponent<Ground>();
-        goGround.groundHeight = go.transform.position.y + (goCollider.size.y / 2);
+        goGround.groundHeight = goGround.ComputeGroundHeight();
 
 
         GroundFall fall = go.GetComponent<GroundFall>();
@@ -131,4 +137,3 @@ public class Ground : MonoBehaviour
     }
 
 }
-
