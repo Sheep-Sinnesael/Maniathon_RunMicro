@@ -16,7 +16,7 @@ public class Ground : MonoBehaviour
 
     public Obstacle boxTemplate;
 
-    private void Awake()
+    private void Start()
     {
         player = GameObject.Find("Player").GetComponent<Player>();
 
@@ -28,6 +28,10 @@ public class Ground : MonoBehaviour
     /// <summary>Hauteur réelle du dessus du sol, en tenant compte de l'offset et de l'échelle du collider.</summary>
     float ComputeGroundHeight()
     {
+        // Un sol tout juste généré n'a pas encore exécuté Start : on récupère le collider au besoin
+        if (collider == null)
+            collider = GetComponent<BoxCollider2D>();
+
         float top = collider.offset.y + collider.size.y / 2;
         return transform.position.y + top * transform.lossyScale.y;
     }
