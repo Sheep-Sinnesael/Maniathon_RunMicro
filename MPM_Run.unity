@@ -129,7 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 60361497}
   - component: {fileID: 60361496}
-  - component: {fileID: 60361499}
+  - component: {fileID: 60361498}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -184,10 +184,10 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -212,7 +212,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &60361499
+--- !u!114 &60361498
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -221,30 +221,35 @@ MonoBehaviour:
   m_GameObject: {fileID: 60361493}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cdbb36dd073dab4ca4614cc27a0bba6, type: 3}
+  m_Script: {fileID: 11500000, guid: ba7d4d71bdeace14bba20af1da2a238a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MPM_Danse::Player
-  gravity: -400
-  velocity: {x: 0, y: 0}
+  m_EditorClassIdentifier: MPM_Run::Player2
+  startXVelocity: 40
+  minXVelocity: 0
   maxXVelocity: 100
-  maxAcceleration: 20
-  acceleration: 10
-  distance: 1
-  jumpVelocity: 50
-  groundHeight: 10
-  isGrounded: 0
-  isHoldingJump: 1
-  maxHoldJumpTime: 0
-  maxMaxHoldJumpTime: 0.4
-  holdJumpTimer: 0
-  jumpGroundThreshold: 1
-  isDead: 0
+  maxAcceleration: 10
+  obstacleSpeedMultiplier: 0.7
+  jumpVelocity: 40
+  gravity: -80
+  fallGravityMultiplier: 2.5
+  maxFallSpeed: 100
+  jumpEndVelocityMultiplier: 0.5
+  holdJumpTimeAtMaxSpeed: 0.4
+  jumpGraceDistance: 0.5
   groundLayerMask:
     serializedVersion: 2
     m_Bits: 64
   obstacleLayerMask:
     serializedVersion: 2
     m_Bits: 128
+  footOffsetX: 0.7
+  killHeight: -20
+  velocity: {x: 0, y: 0}
+  distance: 0
+  groundHeight: 10
+  isGrounded: 0
+  isHoldingJump: 0
+  isDead: 0
 --- !u!1 &522601114
 GameObject:
   m_ObjectHideFlags: 0
@@ -324,7 +329,6 @@ MonoBehaviour:
   groundHeight: 0
   groundRight: 0
   screenRight: 0
-  camera: {fileID: 1954527830}
   boxTemplate: {fileID: 8674428345483139225, guid: 6aff799626633654baa7ee31342817e0, type: 3}
 --- !u!4 &522601117
 Transform:
@@ -354,6 +358,7 @@ GameObject:
   - component: {fileID: 1954527828}
   - component: {fileID: 1954527829}
   - component: {fileID: 1954527827}
+  - component: {fileID: 1954527831}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -479,6 +484,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1954527831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1954527826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d7fa097e86d7a94da0e7c59eb2a9026, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MPM_Run::CameraController
+  shakeDistance: 0.25
+  shakeSpeed: 8
 --- !u!1 &1984976347
 GameObject:
   m_ObjectHideFlags: 0
