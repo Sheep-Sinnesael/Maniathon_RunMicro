@@ -1,29 +1,33 @@
 using System;
 using System.Resources;
 using Mainframe.Scripts.Game;
+using UnityEngine;
 
-namespace Microgames.MPM_Danse
+namespace Microgames.MPM_Drive
 {
-    public class MPM_DanseMicrogame : Mainframe.Scripts.Microgame.Microgame
+    public class MPM_DriveMicrogame : Mainframe.Scripts.Microgame.Microgame
     {
+
+        public AudioSource music;
+        public Player player;
         public override string GetInstruction()
         {
-            return "Run !";
+            return "Drive !";
         }
 
         public override float GetDuration()
         {
-            return 5f;
+            return 6f;
         }
 
         public override bool IsFinished()
         {
-            return false;
+            return player != null && player.isDead;
         }
 
         public override bool IsSuccess()
         {
-            return true;
+            return player == null || !player.isDead;
         }
 
         public override void Setup()
@@ -35,6 +39,7 @@ namespace Microgames.MPM_Danse
         {
             base.Begin();
             Game.Input.OnButtonPerformed.AddListener(Onbutton);
+            music.Play();
         }
 
         public override void End()
@@ -62,8 +67,7 @@ namespace Microgames.MPM_Danse
 
         void Onbutton(bool buttonPressed)
         {
-            onWin?.Invoke();
-            onLose?.Invoke();
+
         }
     }
 }
