@@ -30,14 +30,9 @@ public class PlayerEffects : MonoBehaviour
     public float hardLandingSpeed = 40f;
 
     public ParticleSystem dustTrail;
-    public ParticleSystem landingBurst;
-    public ParticleSystem jumpPuff;
     public float minDustRate = 4f;
     public float maxDustRate = 40f;
     public float driftFactor = 1f;
-    public int minLandingParticles = 4;
-    public int maxLandingParticles = 18;
-    public int jumpParticles = 5;
 
     float currentTilt;
 
@@ -125,8 +120,6 @@ public class PlayerEffects : MonoBehaviour
         squash = -jumpStretch;
         squashVelocity = 0f;
 
-        if (jumpPuff != null)
-            jumpPuff.Emit(jumpParticles);
     }
 
     void OnLanded(float impactSpeed)
@@ -139,8 +132,6 @@ public class PlayerEffects : MonoBehaviour
         squash = maxLandingSquash * t;
         squashVelocity = 0f;
 
-        if (landingBurst != null)
-            landingBurst.Emit(Mathf.RoundToInt(Mathf.Lerp(minLandingParticles, maxLandingParticles, t)));
     }
 
     void UpdateTilt()
@@ -218,8 +209,6 @@ public class PlayerEffects : MonoBehaviour
     {
         float drift = -player.velocity.x * driftFactor;
         SetDrift(dustTrail, drift);
-        SetDrift(landingBurst, drift);
-        SetDrift(jumpPuff, drift);
 
         if (dustTrail != null)
         {

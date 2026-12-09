@@ -425,14 +425,9 @@ MonoBehaviour:
   minLandingSpeed: 5
   hardLandingSpeed: 40
   dustTrail: {fileID: 1740217858}
-  landingBurst: {fileID: 0}
-  jumpPuff: {fileID: 0}
   minDustRate: 4
   maxDustRate: 40
   driftFactor: 1
-  minLandingParticles: 4
-  maxLandingParticles: 18
-  jumpParticles: 5
 --- !u!1 &129101062
 GameObject:
   m_ObjectHideFlags: 0
@@ -912,6 +907,9 @@ MonoBehaviour:
   groundRight: 0
   screenRight: 0
   boxTemplate: {fileID: 8674428345483139225, guid: 6aff799626633654baa7ee31342817e0, type: 3}
+  heightSafetyFactor: 0.7
+  startHeightFactor: 0.6
+  speedSafetyFactor: 0.8
 --- !u!4 &522601117
 Transform:
   m_ObjectHideFlags: 0
